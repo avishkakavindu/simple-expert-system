@@ -1,0 +1,102 @@
+; ================================================
+; Bell Pepper Greenhouse Expert System
+; Interactive Version
+; ================================================
+
+(deftemplate plant
+   (slot growth-stage)
+   (slot leaf-symptom)
+   (slot pest-sign)
+   (slot soil-condition))
+
+; --- STARTUP RULE - asks questions and builds the fact ---
+
+(defrule ask-questions
+   =>
+   (printout t "=== BELL PEPPER GREENHOUSE EXPERT SYSTEM ===" crlf)
+   (printout t crlf)
+   (printout t "Growth stage (seedling/vegetative/flowering/fruiting): ")
+   (bind ?stage (read))
+   (printout t "Leaf symptom (yellowing/browning/spots/curling/none): ")
+   (bind ?leaf (read))
+   (printout t "Pest signs (aphids/whitefly/mites/none): ")
+   (bind ?pest (read))
+   (printout t "Soil condition (dry/moist/waterlogged): ")
+   (bind ?soil (read))
+   (assert (plant
+      (growth-stage ?stage)
+      (leaf-symptom ?leaf)
+      (pest-sign ?pest)
+      (soil-condition ?soil))))
+
+; --- FERTILIZATION RULES ---
+
+(defrule nitrogen-deficiency
+   (plant (growth-stage seedling)
+          (leaf-symptom yellowing))
+   =>
+   (printout t crlf)
+   (printout t "=== FERTILIZATION RECOMMENDATION ===" crlf)
+   (printout t "DIAGNOSIS: Nitrogen deficiency detected." crlf)
+   (printout t "ACTION: Apply nitrogen-rich fertilizer (urea)." crlf))
+
+(defrule potassium-deficiency
+   (plant (growth-stage flowering)
+          (soil-condition dry))
+   =>
+   (printout t crlf)
+   (printout t "=== FERTILIZATION RECOMMENDATION ===" crlf)
+   (printout t "DIAGNOSIS: Potassium deficiency risk during flowering." crlf)
+   (printout t "ACTION: Apply potassium fertilizer (muriate of potash)." crlf))
+
+(defrule phosphorus-boost
+   (plant (growth-stage fruiting))
+   =>
+   (printout t crlf)
+   (printout t "=== FERTILIZATION RECOMMENDATION ===" crlf)
+   (printout t "DIAGNOSIS: Fruiting stage requires phosphorus and potassium." crlf)
+   (printout t "ACTION: Apply NPK fertilizer with high P and K ratio." crlf))
+
+(defrule vegetative-fertilizer
+   (plant (growth-stage vegetative)
+          (leaf-symptom none))
+   =>
+   (printout t crlf)
+   (printout t "=== FERTILIZATION RECOMMENDATION ===" crlf)
+   (printout t "DIAGNOSIS: Plant is in healthy vegetative stage." crlf)
+   (printout t "ACTION: Apply balanced NPK fertilizer." crlf))
+
+; --- PEST CONTROL RULES ---
+
+(defrule aphid-control
+   (plant (pest-sign aphids))
+   =>
+   (printout t crlf)
+   (printout t "=== PEST CONTROL RECOMMENDATION ===" crlf)
+   (printout t "DIAGNOSIS: Aphid infestation detected." crlf)
+   (printout t "ACTION: Apply neem oil spray. Repeat every 7 days." crlf))
+
+(defrule whitefly-control
+   (plant (pest-sign whitefly))
+   =>
+   (printout t crlf)
+   (printout t "=== PEST CONTROL RECOMMENDATION ===" crlf)
+   (printout t "DIAGNOSIS: Whitefly infestation detected." crlf)
+   (printout t "ACTION: Use yellow sticky traps and insecticidal soap." crlf))
+
+(defrule mite-control
+   (plant (pest-sign mites))
+   =>
+   (printout t crlf)
+   (printout t "=== PEST CONTROL RECOMMENDATION ===" crlf)
+   (printout t "DIAGNOSIS: Spider mite infestation detected." crlf)
+   (printout t "ACTION: Increase humidity and apply miticide spray." crlf))
+
+(defrule healthy-plant
+   (plant (leaf-symptom none)
+          (pest-sign none))
+   =>
+   (printout t crlf)
+   (printout t "=== PLANT STATUS ===" crlf)
+   (printout t "STATUS: Plant appears healthy." crlf)
+   (printout t "ACTION: Continue current greenhouse maintenance." crlf))

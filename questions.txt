@@ -1,0 +1,10 @@
+1. forward or backward chaining
+2. CLIPS, symbolic or logic programming?
+3. whats the rule engine?
+4. Knowledge base
+5. How it handle incomplete info?
+6. How to explain the recommendations?
+7. How to handle uncertainty?
+8. How Knowledge modeling happened for the knowledge base?
+9. How knowledge modeling was done for the project?
+10. MOLE, how knowledge differentiation work to solve problem?
